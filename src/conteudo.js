@@ -319,10 +319,10 @@ export const PROCESSO = [
 
 // Preencha aqui. O que ficar vazio não aparece no site.
 export const CONTATO = {
-  email: '',
+  email: 'nathanmartins.guerra@gmail.com',
   links: [
     { nome: 'Instagram', url: '' },
     { nome: 'Behance', url: '' },
-    { nome: 'LinkedIn', url: '' },
+    { nome: 'LinkedIn', url: 'https://www.linkedin.com/in/nathan-guerra-622b3836b' },
   ],
 };
