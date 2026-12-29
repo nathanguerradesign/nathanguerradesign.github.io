@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR" class="carregando">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nathan Guerra, designer</title>
+    <meta name="description" content="Portfólio de Nathan Guerra, UX/UI designer e designer gráfico: marca, interface, ilustração e movimento." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/estilo.css" />
+    <noscript><style>.carga { display: none !important; }</style></noscript>
+  </head>
+  <body data-tela="disco">
+    <div id="carga" class="carga" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Carregando">
+      <div class="carga-disco" aria-hidden="true"><i></i></div>
+      <span id="carga-n" class="carga-n" aria-hidden="true">0</span>
+      <span id="carga-frase" class="carga-frase" data-t="carregando">colocando o disco</span>
+    </div>
+    <a class="pular" href="#/trabalhos" data-t="pular">Ir para a lista de trabalhos</a>
+
+    <header class="topo">
+      <div class="topo-esq">
+        <a class="topo-nome" href="#/">nathan guerra</a>
+        <button type="button" id="idioma" class="idioma" aria-label="Português / English">
+          <span data-idioma="pt" aria-pressed="true">PT</span><span data-idioma="en" aria-pressed="false">EN</span>
+        </button>
+      </div>
+      <nav>
+        <a href="#/trabalhos" data-rota="trabalhos" data-t="trabalhos">trabalhos</a>
+        <a href="#/sobre" data-rota="sobre" data-t="sobre">sobre</a>
+        <a href="#/contato" data-rota="contato" data-t="contato">contato</a>
+      </nav>
+    </header>
+
+    <section id="disco" class="disco">
+      <p id="titulo" class="titulo" aria-hidden="true"></p>
+      <canvas id="palco" aria-hidden="true"></canvas>
+
+      <div class="ficha">
+        <div id="ficha" aria-live="polite"></div>
+        <a id="abrir" class="botao" href="#/trabalhos">Ver projeto</a>
+      </div>
+
+      <div class="lados" role="group">
+        <button type="button" data-lado="a" aria-pressed="true"><b data-t="ladoA">Lado A</b><span data-t="ladoAx">trabalhos</span></button>
+        <button type="button" data-lado="b" aria-pressed="false"><b data-t="ladoB">Lado B</b><span data-t="ladoBx">ferramentas</span></button>
+      </div>
+
+      <div class="passos">
+        <button type="button" id="ant" data-rotulo="anterior" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>
+        <span id="dica" data-t="gire">gire o disco</span>
+        <button type="button" id="prox" data-rotulo="proximo" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
+      </div>
+    </section>
+
+    <button type="button" id="som" class="som" aria-pressed="false" data-d="som">som desligado</button>
+
+    <main id="pagina" class="pagina" tabindex="-1" hidden></main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
