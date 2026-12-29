@@ -96,7 +96,7 @@ export function paginaContato() {
         <h1 class="h-frase">${t(UI.contatoFrase)}</h1>
         ${CONTATO.email ? `<a class="contato-email" href="mailto:${CONTATO.email}">${CONTATO.email}</a>` : ''}
         ${links.length ? `<ul class="contato-links">${links.map((l) => `<li><a href="${l.url}" target="_blank" rel="noopener">${l.nome}</a></li>`).join('')}</ul>` : ''}
-        ${vazio ? `<p class="falta">${t(UI.falta)}</p>` : ''}
+        ${vazio && import.meta.env.DEV ? `<p class="falta">${t(UI.falta)}</p>` : ''}
       </div>`,
   };
 }
