@@ -1,0 +1,9 @@
+{
+  "name": "portfolio-2",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": { "dev": "vite --port 5180 --strictPort", "build": "vite build", "medidas": "node scripts/medidas.mjs", "preview": "vite preview --port 4180 --strictPort" },
+  "dependencies": { "gsap": "^3.15.1", "three": "^0.187.0" },
+  "devDependencies": { "vite": "^8.3.8" }
+}
