@@ -2,6 +2,7 @@
 import { TRABALHOS, POSTERES, DISCOS, PROCESSO, SOBRE, CONTATO } from './conteudo.js';
 import { t, i, UI, esc } from './idioma.js';
 import { bloco, trilho, url, ligarBlocos } from './blocos.js';
+import { avisar } from './cursor.js';
 
 const nomeDe = (p) => p.nomeCompleto || p.nome;
 
@@ -101,11 +102,32 @@ export function paginaContato() {
   };
 }
 
+// o link abre o programa de e-mail; quem não tem um configurado já fica com o endereço copiado
+async function copiar(texto) {
+  try {
+    await navigator.clipboard.writeText(texto);
+    return true;
+  } catch {
+    const c = document.createElement('textarea');
+    c.value = texto;
+    c.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(c);
+    c.select();
+    const foi = document.execCommand('copy');
+    c.remove();
+    return foi;
+  }
+}
+
 // vídeos só tocam na tela; o próximo projeto puxa a cor dele quando chega
 export function ligarPagina(el, pintar) {
   const desligar = ligarBlocos(el);
   const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: 0.2 });
   el.querySelectorAll('video:not([data-manual])').forEach((v) => io.observe(v));
+  el.querySelector('.contato-email')?.addEventListener('click', async (e) => {
+    const { currentTarget, detail, clientX, clientY } = e;
+    if (await copiar(CONTATO.email)) avisar({ currentTarget, detail, clientX, clientY }, t(UI.copiado), t(UI.copiadoX));
+  });
   const px = el.querySelector('.proximo');
   let io2 = null;
   if (px) {

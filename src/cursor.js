@@ -8,7 +8,7 @@ fala.className = 'etiqueta';
 fala.setAttribute('aria-hidden', 'true');
 
 const comMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
-let x = 0, y = 0, dito = '';
+let x = 0, y = 0, dito = '', preso = 0;
 
 function posicionar() {
   el.style.transform = `translate(${x}px, ${y}px)`;
@@ -32,8 +32,18 @@ export function dizer(nome, frase = '') {
   posicionar();
 }
 export function calar() {
+  clearTimeout(preso);
+  preso = 0;
   dito = '';
   fala.classList.remove('on');
+}
+/** Recado de um clique: fica um tempo na tela, mesmo que o mouse ande. Serve também no toque e no teclado. */
+export function avisar(e, nome, frase) {
+  const r = e.currentTarget.getBoundingClientRect();
+  [x, y] = e.detail ? [e.clientX, e.clientY] : [r.left, r.bottom];
+  calar();
+  dizer(nome, frase);
+  preso = setTimeout(calar, 2600);
 }
 /** 'link', 'pega' ou vazio */
 export const estado = (e = '') => (el.dataset.estado = e);
@@ -45,6 +55,7 @@ export function ligarCursor(fora) {
   document.documentElement.classList.add('com-cursor');
   document.body.append(el);
   const ler = (alvo, e) => {
+    if (preso) return estado(alvo?.closest?.('a, button') ? 'link' : '');
     const d = alvo?.closest?.('[data-dica]');
     if (d) {
       dizer(...d.dataset.dica.split('|'));
@@ -72,6 +83,6 @@ export function ligarCursor(fora) {
   addEventListener('pointerup', () => el.classList.remove('aperta'));
   document.documentElement.addEventListener('pointerleave', () => {
     el.classList.remove('on');
-    calar();
+    if (!preso) calar();
   });
 }

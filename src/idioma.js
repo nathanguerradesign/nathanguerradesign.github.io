@@ -48,6 +48,8 @@ export const UI = {
   toca: i('O que toca enquanto isso', 'What plays meanwhile'),
   falar: i('Falar comigo', 'Get in touch'),
   contatoFrase: i('Tem um projeto, uma ideia ou só um disco para indicar?', 'Got a project, an idea or just a record to recommend?'),
+  copiado: i('e-mail copiado', 'e-mail copied'),
+  copiadoX: i('é só colar onde quiser', 'paste it wherever you like'),
   falta: i('Falta preencher e-mail e redes em src/conteudo.js.', 'E-mail and links still need to be filled in at src/conteudo.js.'),
 };
 
